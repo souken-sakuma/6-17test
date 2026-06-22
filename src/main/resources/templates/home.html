@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout}">
+
+<main layout:fragment="content" class="container mt-4">
+
+    <h2 class="mb-4">タイムライン</h2>
+
+	
+	
+	
+	<div th:each="post : ${posts}" class="card mb-3">
+	    <div class="card-body">
+
+	        <!-- 投稿者名（null 安全） -->
+			<div class="fw-bold"
+			     th:text="${post.user != null ? post.user.name + 'さん' : '名無しさん'}">
+			</div>
+
+
+	        <!-- 投稿日時 -->
+	        <div class="text-muted small" th:text="${post.createdAt}"></div>
+
+	        <!-- 本文 -->
+	        <p class="mt-2" th:text="${post.content}"></p>
+
+	    </div>
+	</div>
+
+</main>
+
+</html>

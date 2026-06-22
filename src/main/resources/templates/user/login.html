@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout}">
+
+<main layout:fragment="content" class="container mt-5">
+
+  <div class="row justify-content-center">
+    <div class="col-md-6">
+
+      <!-- Login Card -->
+      <div class="card mb-4">
+        <div class="card-body">
+          <h3 class="card-title mb-3 text-center">ログイン</h3>
+		  <p th:if="${errorMessage}" 
+		     th:text="${errorMessage}" 
+		     class="text-danger fw-bold"></p>
+
+
+		  <form th:action="@{/user/login}" th:object="${loginForm}" method="post">
+		      <div class="mb-3">
+		          <label class="form-label">名前</label>
+		          <input type="text" th:field="*{name}" class="form-control" required>
+		      </div>
+
+		      <button type="submit" class="btn btn-primary w-100">ログイン</button>
+		  </form>
+
+
+        </div>
+      </div>
+
+	  
+	  
+      <!-- Sign Up Card -->
+      <div class="card">
+        <div class="card-body">
+          <h3 class="card-title mb-3 text-center">新規登録</h3>
+		  
+		  	<div class="mb-3">
+	          <a th:href="@{/user/signup}" class="btn btn-primary">新規登録</a>
+	    	</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+</main>
+
+</html>

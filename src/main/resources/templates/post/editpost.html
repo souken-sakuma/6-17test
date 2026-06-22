@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout}">
+
+<main layout:fragment="content" class="container mt-4">
+
+    <h2 class="mb-4">投稿編集</h2>
+
+    <div class="card">
+        <div class="card-body">
+
+            <!-- ★ ここを修正：/post/{id}/edit に送る -->
+			<form th:action="@{'/post/' + ${editpost.id} + '/edit'}"
+			      th:object="${editpost}" method="post">
+
+                <div class="mb-3">
+                    <label class="form-label">タイトル</label>
+                    <input type="text" th:field="*{title}" class="form-control">
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">内容</label>
+                    <textarea th:field="*{content}" class="form-control" rows="6"></textarea>
+                </div>
+
+                <button type="submit" class="btn btn-primary">保存</button>
+
+            </form>
+
+        </div>
+    </div>
+
+</main>
+
+</html>

@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout">
+
+<head>
+    <meta charset="UTF-8">
+    <title layout:title-pattern="$CONTENT_TITLE - 7ch">7ch</title>
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- 独自CSS -->
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+
+<body class="bg-light">
+
+<!-- ヘッダー -->
+<header class="bg-white border-bottom py-3 px-4">
+    <h1 class="m-0 fs-3 text-primary">7ch</h1>
+</header>
+
+<!-- ナビゲーション -->
+<nav class="bg-white border-bottom py-2 px-4 d-flex justify-content-between">
+
+    <div>
+        <a th:href="@{/}" class="me-3 text-primary fw-bold text-decoration-none">ホーム</a>
+        <a th:href="@{/postlist}" class="me-3 text-primary fw-bold text-decoration-none">投稿一覧</a>
+        <a th:href="@{/userlist}" class="text-primary fw-bold text-decoration-none">ユーザー</a>
+    </div>
+
+    <!-- 右側：ログイン状態で表示切り替え -->
+	<div>
+
+	    <!-- ★ ログインしている場合 -->
+	    <span th:if="${loginUser != null}" class="fw-bold text-success me-3">
+	        ようこそ、<span th:text="${loginUser.name}"></span> さん
+	    </span>
+
+	    <!-- ★ ログアウトボタン（ログイン時のみ表示） -->
+	    <a th:if="${loginUser != null}"
+	       th:href="@{/logout}"
+	       class="btn btn-outline-danger btn-sm me-2">
+	        ログアウト
+	    </a>
+
+	    <!-- ★ ログインしていない場合 -->
+	    <a th:if="${loginUser == null}" 
+	       th:href="@{/user/login}" 
+	       class="btn btn-outline-primary btn-sm">
+	        ログイン
+	    </a>
+
+	</div>
+
+
+</nav>
+
+
+<!-- メインコンテンツ -->
+<main layout:fragment="content" class="container py-4">
+    <!-- 各ページの内容がここに入る -->
+</main>
+
+<!-- フッター -->
+<footer class="text-center py-4 text-muted small">
+    © 2026 7ch
+</footer>
+
+<!-- Bootstrap JS（必要なら） -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>
